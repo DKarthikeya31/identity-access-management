@@ -1,4 +1,4 @@
-# springboot-keycloak-openldap
+# identity-access-management
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
 [![Buy Me A Coffee](https://img.shields.io/badge/Buy%20Me%20A%20Coffee-ivan.franchin-FFDD00?logo=buymeacoffee&logoColor=black)](https://buymeacoffee.com/ivan.franchin)
@@ -45,14 +45,14 @@ On [ivangfr.github.io](https://ivangfr.github.io), I have compiled my Proof-of-C
 
 ## Start Environment
 
-Open a terminal and inside the `springboot-keycloak-openldap` root folder run:
+Open a terminal and inside the `identity-access-management` root folder run:
 ```bash
 docker compose up -d
 ```
 
 ## Import OpenLDAP Users
 
-The `LDIF` file that we will use, `springboot-keycloak-openldap/ldap/ldap-mycompany-com.ldif`, contains a predefined structure for `mycompany.com`. Basically, it has 2 groups (`developers` and `admin`) and 4 users (`Bill Gates`, `Steve Jobs`, `Mark Cuban` and `Ivan Franchin`). Additionally, it is defined that `Bill Gates`, `Steve Jobs` and `Mark Cuban` belong to `developers` group and `Ivan Franchin` belongs to `admin` group.
+The `LDIF` file that we will use, `identity-access-management/ldap/ldap-mycompany-com.ldif`, contains a predefined structure for `mycompany.com`. Basically, it has 2 groups (`developers` and `admin`) and 4 users (`Bill Gates`, `Steve Jobs`, `Mark Cuban` and `Ivan Franchin`). Additionally, it is defined that `Bill Gates`, `Steve Jobs` and `Mark Cuban` belong to `developers` group and `Ivan Franchin` belongs to `admin` group.
 ```text
 Bill Gates > username: bgates, password: 123
 Steve Jobs > username: sjobs, password: 123
@@ -64,7 +64,7 @@ There are two ways to import those users: by running a script or by using [`phpL
 
 ### Running a script
 
-- In a terminal and inside the `springboot-keycloak-openldap` root folder run:
+- In a terminal and inside the `identity-access-management` root folder run:
   ```bash
   ./import-openldap-users.sh
   ```
@@ -87,7 +87,7 @@ There are two ways to import those users: by running a script or by using [`phpL
   Password: admin
   ```
 
-- Import the file `springboot-keycloak-openldap/ldap/ldap-mycompany-com.ldif`.
+- Import the file `identity-access-management/ldap/ldap-mycompany-com.ldif`.
 
 - You should see a tree like the one shown in the picture below:
 
@@ -99,7 +99,7 @@ There are two ways: running a script or using `Keycloak` website.
 
 ### Running a script
 
-- In a terminal, make sure you are inside the `springboot-keycloak-openldap` root folder.
+- In a terminal, make sure you are inside the `identity-access-management` root folder.
 
 - Run the script below to configure `Keycloak` for `simple-service` application:
   ```bash
@@ -116,7 +116,7 @@ Please have a look at this **Medium** article, [**Setting Up OpenLDAP With Keycl
 
 ## Run simple-service using Maven
 
-- Open a new terminal and make sure you are in the `springboot-keycloak-openldap` root folder.
+- Open a new terminal and make sure you are in the `identity-access-management` root folder.
 
 - Start the application by running the following command:
   ```bash
@@ -299,7 +299,7 @@ You can get an access token for `simple-service` using `client_id` and `client_s
 
 ## Running simple-service as a Docker container
 
-- In a terminal, make sure you are in the `springboot-keycloak-openldap` root folder.
+- In a terminal, make sure you are in the `identity-access-management` root folder.
 
 - Build Docker Image:
   - JVM
@@ -321,7 +321,7 @@ You can get an access token for `simple-service` using `client_id` and `client_s
   docker run --rm --name simple-service \
     -p 9080:8080 \
     -e KEYCLOAK_HOST=keycloak \
-    --network=springboot-keycloak-openldap_default \
+    --network=identity-access-management_default \
     ivanfranchin/simple-service:1.0.0
   ```
 
@@ -335,7 +335,7 @@ You can get an access token for `simple-service` using `client_id` and `client_s
 - Run the commands below to get an access token for `bgates` user:
   ```bash
   BGATES_TOKEN=$(
-    docker run -t --rm -e CLIENT_SECRET=$SIMPLE_SERVICE_CLIENT_SECRET --network springboot-keycloak-openldap_default alpine/curl:latest sh -c '
+    docker run -t --rm -e CLIENT_SECRET=$SIMPLE_SERVICE_CLIENT_SECRET --network identity-access-management_default alpine/curl:latest sh -c '
       curl -s -X POST http://keycloak:8080/realms/company-services/protocol/openid-connect/token \
         -H "Content-Type: application/x-www-form-urlencoded" \
         -d "username=bgates" \
@@ -361,21 +361,21 @@ You can get an access token for `simple-service` using `client_id` and `client_s
 ## Shutdown
 
 - To stop the `simple-service` application, go to the terminal where it is running and press `Ctrl+C`.
-- To stop and remove Docker Compose containers, network, and volumes, go to a terminal and, inside the `springboot-keycloak-openldap` root folder, run the following command:
+- To stop and remove Docker Compose containers, network, and volumes, go to a terminal and, inside the `identity-access-management` root folder, run the following command:
   ```bash
   docker compose down -v
   ```
 
 ## Running Tests
 
-In a terminal and inside the `springboot-keycloak-openldap` root folder, run the following command:
+In a terminal and inside the `identity-access-management` root folder, run the following command:
 ```bash
 ./mvnw clean test
 ```
 
 ## Cleanup
 
-To remove the Docker image create by this project, go to a terminal and, inside the `springboot-keycloak-openldap` root folder, run the following script:
+To remove the Docker image create by this project, go to a terminal and, inside the `identity-access-management` root folder, run the following script:
 ```bash
 ./remove-docker-images.sh
 ```
